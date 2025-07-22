@@ -1,0 +1,10 @@
+{
+  "namespace": "com.example",
+  "type": "record",
+  "name": "UserSignupEvent",
+  "fields": [
+    { "name": "user_id", "type": "string" },
+    { "name": "email", "type": "string" },
+    { "name": "timestamp", "type": "long", "logicalType": "timestamp-millis" }
+  ]
+}

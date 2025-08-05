@@ -1,0 +1,22 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'com.github.johnrengelman.shadow' version '7.1.2'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.apache.flink:flink-streaming-java:1.18.1'
+    implementation 'org.apache.flink:flink-clients:1.18.1'
+    implementation 'org.apache.flink:flink-connector-kafka:1.17.0'
+    implementation 'org.apache.flink:flink-connector-base:1.17.0'
+    implementation 'org.apache.flink:flink-core:1.17.0'
+    runtimeOnly 'org.slf4j:slf4j-simple:1.7.36'
+}
+
+application {
+    mainClass = 'com.example.KafkaStreamJob'
+}

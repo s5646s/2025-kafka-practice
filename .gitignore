@@ -1,0 +1,9 @@
+# Gradle files
+flink-lab/.gradle/
+
+# Build output
+flink-lab/build/
+
+# Gradle Wrapper
+flink-lab/gradle/wrapper/gradle-wrapper.jar
+flink-lab/gradlew.bat

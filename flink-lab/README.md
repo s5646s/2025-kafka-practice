@@ -1,6 +1,6 @@
 # Flink Lab: Kafka Integration Test
 
-이 디렉터리는 기존 Kafka 테스트 환경에 Apache Flink 1.20을 추가하여 간단한 데이터 처리 흐름을 실습하기 위한 구성입니다.
+이 디렉터리는 기존 Kafka 테스트 환경에 Apache Flink 1.18을 추가하여 간단한 데이터 처리 흐름을 실습하기 위한 구성입니다.
 
 ## 구성 내용
 
@@ -30,4 +30,4 @@
    docker-compose -f kafka-lab/docker-compose.yml -f flink-lab/docker-compose.yml down
    ```
 
-Flink 1.20 기능을 시험해보고 Kafka와의 연동 방식을 익히는 데에 활용할 수 있습니다.
+Flink 1.18 기능을 시험해보고 Kafka와의 연동 방식을 익히는 데에 활용할 수 있습니다.

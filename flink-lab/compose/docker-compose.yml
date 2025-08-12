@@ -1,0 +1,43 @@
+version: "3.8"
+
+services:
+  jobmanager:
+    image: flink:1.20.2-scala_2.12
+    ports:
+      - "8081:8081"
+    command: jobmanager
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jobmanager
+        taskmanager.numberOfTaskSlots: 2
+        parallelism.default: 2
+    volumes:
+      - ../jobs/datastream/build/libs:/opt/flink/usrlib
+      - ../sql:/opt/flink/sql
+
+  taskmanager:
+    image: flink:1.20.2-scala_2.12
+    command: taskmanager
+    depends_on:
+      - jobmanager
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jobmanager
+        taskmanager.numberOfTaskSlots: 2
+        parallelism.default: 2
+    volumes:
+      - ../jobs/datastream/build/libs:/opt/flink/usrlib
+      - ../sql:/opt/flink/sql
+
+  sql-client:
+    image: flink:1.20.2-scala_2.12
+    depends_on:
+      - jobmanager
+    command: tail -f /dev/null
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jobmanager
+        taskmanager.numberOfTaskSlots: 2
+        parallelism.default: 2
+    volumes:
+      - ../sql:/opt/flink/sql

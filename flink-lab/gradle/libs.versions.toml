@@ -1,0 +1,11 @@
+[versions]
+flink = "1.20.2"
+slf4j = "2.0.13"
+
+[libraries]
+flink-bom = { module = "org.apache.flink:flink-bom", version.ref = "flink" }
+flink-streaming = { module = "org.apache.flink:flink-streaming-java", version.ref = "flink" }
+flink-clients = { module = "org.apache.flink:flink-clients", version.ref = "flink" }
+flink-table-api = { module = "org.apache.flink:flink-table-api-java", version.ref = "flink" }
+flink-table-runtime = { module = "org.apache.flink:flink-table-runtime", version.ref = "flink" }
+slf4j = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
